@@ -56,9 +56,15 @@ Five challenges, from **First Hop** (150 m, land on Pad A) to **Summit Run** (1,
 - `game/src/render.js` — all canvas drawing (world, parts, HUD, toolbar)
 - `game/src/particles.js` — smoke, fire, explosion, confetti
 - `game/src/audio.js` — synthesised WebAudio sounds
-- `game/src/input.js` — keyboard and mouse input
-- `game/src/rng.js` — seeded random numbers
-- `game/src/shots.js` — fixed scenes used for screenshots
+- `game/src/input.js` — mouse and keyboard
+- `game/src/rng.js` — seeded RNG
+- `game/src/shots.js` — deterministic staged scenes (`?shot=`)
+- `main.ts` — entrypoint: copies `game/` + `screenshots/` to the output dir and writes `dossier.json` via `vendor/makefun-game.ts`
+- `serve.mjs` — tiny local static server for play-testing (`node serve.mjs`)
+- `shot.mjs` — headless-Chromium screenshot runner
+
+Play it offline: serve `game/` with any static server and open `index.html`.
+No network requests, no external files.
 
 ## Run it
 
